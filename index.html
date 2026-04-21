@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- viewport-fit=cover lets the app extend behind phone notches/home-bar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Theme colour — browsers tint the status bar to match -->
+    <meta name="theme-color" content="#1a1f3a" />
+
+    <meta
+      name="description"
+      content="Gallagher Premiership Rugby — live fixtures, results, standings and news"
+    />
+
+    <!-- ── PWA hooks ───────────────────────────────────────────── -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Android Chrome reads the manifest; these extras help older browsers -->
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- iOS Safari (just in case someone opens on iPhone) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Prem Rugby" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    <!-- Favicon for desktop browsers -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+
+    <!-- ── Google Fonts: Inter ────────────────────────────────── -->
+    <!-- preconnect speeds up the font load -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Gallagher Premiership Rugby</title>
+  </head>
+  <body>
+    <!-- React mounts the whole app inside this single div -->
+    <div id="root"></div>
+
+    <!-- Vite replaces this with the compiled bundle at build time -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

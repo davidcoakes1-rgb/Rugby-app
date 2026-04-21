@@ -1,0 +1,57 @@
+/* index.css — global styles
+   The three @tailwind lines are required. Tailwind replaces them with
+   hundreds of utility classes at build time. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base overrides ──────────────────────────────────────────────────────── */
+@layer base {
+  body {
+    /* Default background and text colours for the whole app */
+    @apply bg-navy text-white font-sans;
+
+    /* Prevent iOS from bumping up font sizes automatically */
+    -webkit-text-size-adjust: 100%;
+
+    /* Extend the background behind the phone's home indicator bar */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ── Reusable component classes ──────────────────────────────────────────── */
+@layer components {
+  /* Dark frosted card used throughout the app */
+  .card {
+    @apply bg-white/5 rounded-xl border border-white/10;
+  }
+
+  /* League table grid columns: pos | team name | P | W | D | L | PD | Pts */
+  .table-grid {
+    grid-template-columns: 1.5rem 1fr 1.6rem 1.6rem 1.6rem 1.6rem 2rem 2.2rem;
+    gap: 0.15rem;
+  }
+}
+
+/* ── Page transition animation ───────────────────────────────────────────── */
+/* Every page gets the class "page-enter" which plays a brief fade-in.
+   This makes navigation feel smooth instead of jarring. */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeSlideIn 0.18s ease-out forwards;
+}

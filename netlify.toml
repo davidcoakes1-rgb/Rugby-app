@@ -1,0 +1,16 @@
+# netlify.toml — Netlify deployment configuration
+#
+# The [[redirects]] block below acts as a server-side proxy:
+# when a user's browser requests /api/rss from our Netlify app,
+# Netlify fetches the BBC feed on the server and returns it —
+# so the browser never hits the CORS restriction.
+
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+[[redirects]]
+  from   = "/api/rss"
+  to     = "https://feeds.bbci.co.uk/sport/rugby-union/rss.xml"
+  status = 200
+  force  = true
